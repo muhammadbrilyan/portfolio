@@ -262,6 +262,7 @@
 
     /* cards grid */
     .grid { display: grid; gap: 22px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .card {
       background: var(--panel);
@@ -573,7 +574,7 @@
     }
 
     @media (max-width: 860px) {
-      .grid-3, .experience, .contact-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .experience, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       section { padding: 50px 0; }
       .project-link { flex-direction: column; text-align: center; gap: 10px; }
@@ -838,7 +839,7 @@
           <h2 class="section-title">SKILL TREE</h2>
           <p class="section-sub">Teknologi yang saya pakai untuk membangun dan merawat aplikasi web.</p>
         </div>
-        <div class="grid grid-3">
+        <div class="grid grid-2">
           <div class="card">
             <span class="icon">💻</span>
             <h3>WEB &amp; BACKEND</h3>
@@ -853,6 +854,11 @@
             <span class="icon">🛠️</span>
             <h3>OPERASIONAL IT</h3>
             <p>Pengelolaan akun/data, pemeliharaan perangkat, serta pendampingan teknis harian agar operasional berjalan tertib dan amanah.</p>
+          </div>
+          <div class="card">
+            <span class="icon">🌐</span>
+            <h3>JARINGAN &amp; INFRA</h3>
+            <p>Simulasi jaringan dengan Cisco Packet Tracer, instalasi LAN, administrasi server Linux, serta perakitan dan troubleshooting perangkat PC.</p>
           </div>
         </div>
       </div>
