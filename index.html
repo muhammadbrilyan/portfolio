@@ -801,78 +801,23 @@
     }
   </script>
 
+  <audio id="bgm" src="audio/ala-la-talumani.mp3" loop preload="none"></audio>
+
   <script>
-    // ===== Generative Islamic ambient (Web Audio API, skala hijaz) =====
+    // ===== Background music toggle =====
     const soundBtn = document.getElementById('soundBtn');
-    let actx = null, master = null, playing = false;
-    let melodyTimer = null, idx = 6;
-
-    // Skala hijaz di atas A: A Bb C# D E F G (2 oktaf)
-    const SCALE = [57,58,61,62,64,65,67, 69,70,73,74,76,77,79,81];
-    const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-
-    function buildAudio() {
-      actx = new (window.AudioContext || window.webkitAudioContext)();
-      master = actx.createGain();
-      master.gain.value = 0;
-      master.connect(actx.destination);
-
-      // Drone lembut (A2 + E3) dengan LFO
-      const droneGain = actx.createGain();
-      droneGain.gain.value = 0.05;
-      const lp = actx.createBiquadFilter();
-      lp.type = 'lowpass'; lp.frequency.value = 500;
-      droneGain.connect(lp); lp.connect(master);
-      [45, 52].forEach((m, i) => {
-        const o = actx.createOscillator();
-        o.type = 'sine'; o.frequency.value = mtof(m);
-        const g = actx.createGain(); g.gain.value = i === 0 ? 0.6 : 0.35;
-        o.connect(g); g.connect(droneGain); o.start();
-      });
-      const lfo = actx.createOscillator();
-      lfo.frequency.value = 0.08;
-      const lfoG = actx.createGain(); lfoG.gain.value = 0.02;
-      lfo.connect(lfoG); lfoG.connect(droneGain.gain); lfo.start();
-
-      // Echo untuk kesan ruang
-      const delay = actx.createDelay(1);
-      delay.delayTime.value = 0.42;
-      const fb = actx.createGain(); fb.gain.value = 0.38;
-      const wet = actx.createGain(); wet.gain.value = 0.4;
-      lp.connect(delay); delay.connect(fb); fb.connect(delay);
-      delay.connect(wet); wet.connect(master);
-    }
-
-    function pluck() {
-      const t = actx.currentTime;
-      const o = actx.createOscillator();
-      o.type = 'triangle';
-      o.frequency.value = mtof(SCALE[idx]);
-      const g = actx.createGain();
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(0.16, t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 2.2);
-      o.connect(g); g.connect(master);
-      o.start(t); o.stop(t + 2.3);
-      // gerakkan melodi: biasakan langkah kecil
-      const step = [-2,-1,-1,1,1,2,0][Math.floor(Math.random()*7)];
-      idx = Math.max(2, Math.min(SCALE.length - 3, idx + step));
-    }
+    const bgm = document.getElementById('bgm');
+    let playing = false;
 
     soundBtn.addEventListener('click', () => {
-      if (!actx) buildAudio();
-      if (actx.state === 'suspended') actx.resume();
       playing = !playing;
       if (playing) {
-        master.gain.cancelScheduledValues(actx.currentTime);
-        master.gain.linearRampToValueAtTime(0.12, actx.currentTime + 1.5);
-        melodyTimer = setInterval(pluck, 1400 + Math.random() * 800);
-        pluck();
+        bgm.play().catch(() => { playing = false; });
         soundBtn.textContent = '🔊 SOUND ON';
         soundBtn.classList.add('playing');
       } else {
-        master.gain.linearRampToValueAtTime(0, actx.currentTime + 0.8);
-        clearInterval(melodyTimer);
+        bgm.pause();
+        bgm.currentTime = 0;
         soundBtn.textContent = '🔇 SOUND OFF';
         soundBtn.classList.remove('playing');
       }
