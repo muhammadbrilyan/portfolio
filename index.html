@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d1a'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23ff2e63'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='bold' fill='%230d0d1a' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0d0d1a;
@@ -23,6 +23,8 @@
       --yellow: #ffd700;
       --green: #39ff14;
       --purple: #b967ff;
+      --emerald: #00c896;
+      --gold: #ffd700;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -424,6 +426,55 @@
     }
     footer .pixel-font { font-size: 10px; color: var(--line); display: block; margin-top: 8px; }
 
+    /* ===== Islamic retro accents ===== */
+    /* pola geometri Islam (eight-pointed star) */
+    .geo-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffd700' stroke-width='1.2'%3E%3Cpath d='M48 0 L96 48 L48 96 L0 48 Z'/%3E%3Crect x='24' y='24' width='48' height='48'/%3E%3Cpath d='M48 24 L72 48 L48 72 L24 48 Z'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 96px 96px;
+    }
+    /* teks Arab */
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      color: var(--gold);
+      text-shadow: 0 0 18px rgba(255,215,0,0.35);
+    }
+    .arabic-sm { font-size: 26px; font-weight: 700; }
+    .arabic-lg { font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.8; }
+    .arabic-sub {
+      display: block;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      color: var(--emerald);
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+    /* divider bulan sabit */
+    .divider {
+      color: var(--gold);
+      text-shadow: 0 0 10px rgba(255,215,0,0.4);
+    }
+    /* badge hijau zamrud */
+    .hero-badge {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: rgba(0,200,150,0.06);
+      box-shadow: 0 0 12px rgba(0,200,150,0.25);
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(0,200,150,0.2); }
+      50% { box-shadow: 0 0 20px rgba(0,200,150,0.5); }
+    }
+    /* h1 glow emas lembut */
+    h1 {
+      text-shadow: 3px 3px 0 var(--red), 6px 6px 0 rgba(0,0,0,0.4), 0 0 30px rgba(255,215,0,0.15);
+    }
+
     /* sound toggle */
     .sound-btn {
       position: fixed;
@@ -490,6 +541,7 @@
 <body>
   <!-- floating pixel background -->
   <div class="pixel-bg" id="pixelBg"></div>
+  <div class="geo-pattern"></div>
 
   <header class="topbar">
     <div class="container nav">
@@ -509,9 +561,11 @@
     <!-- HERO -->
     <section class="hero" id="beranda">
       <div class="container">
-        <div class="hero-badge blink">● PLAYER 1 READY</div>
+        <div class="hero-badge blink">☪ ● PLAYER 1 READY</div>
+        <p class="arabic arabic-sm" style="margin: 0 0 18px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
         <h1>MUHAMMAD<br><span class="accent">BRILYAN</span></h1>
         <p class="hero-sub">
+          <em style="color: var(--emerald);">Assalamu'alaikum warahmatullahi wabarakatuh,</em><br>
           <strong>Web Developer PHP</strong> & IT Support.<br>
           Membangun sistem web untuk sekolah,<br>
           menangani teknis <strong>UNBK/TKA</strong>, siap jadi <strong>IT Volunteer</strong>.
@@ -530,12 +584,13 @@
       </div>
     </section>
 
-    <p class="divider">◆ ◆ ◆</p>
+    <p class="divider">☾ ✦ ☾</p>
 
     <!-- TENTANG -->
     <section id="tentang">
       <div class="container">
         <div class="section-head">
+          <span class="arabic-sub">نَبْذَة عَنِّي</span>
           <h2 class="section-title">TENTANG SAYA</h2>
           <p class="section-sub">6+ tahun membangun dan mengelola sistem informasi sekolah. Dari website publik sampai panel admin, dari database sampai troubleshooting on-site.</p>
         </div>
@@ -559,12 +614,13 @@
       </div>
     </section>
 
-    <p class="divider">◆ ◆ ◆</p>
+    <p class="divider">☾ ✦ ☾</p>
 
     <!-- PROYEK -->
     <section id="proyek" style="background: rgba(22,33,62,0.4);">
       <div class="container">
         <div class="section-head">
+          <span class="arabic-sub">مَشَارِيعِي</span>
           <h2 class="section-title">PROYEK SAYA</h2>
           <p class="section-sub">Karya-karya yang bisa dicek langsung. Klik untuk melihat hasilnya.</p>
         </div>
@@ -621,12 +677,13 @@
       </div>
     </section>
 
-    <p class="divider">◆ ◆ ◆</p>
+    <p class="divider">☾ ✦ ☾</p>
 
     <!-- SKILL -->
     <section id="keahlian">
       <div class="container">
         <div class="section-head">
+          <span class="arabic-sub">مَهَارَاتِي</span>
           <h2 class="section-title">SKILL TREE</h2>
           <p class="section-sub">Teknologi yang saya pakai untuk membangun dan merawat aplikasi web.</p>
         </div>
@@ -649,12 +706,13 @@
       </div>
     </section>
 
-    <p class="divider">◆ ◆ ◆</p>
+    <p class="divider">☾ ✦ ☾</p>
 
     <!-- NILAI & SOFT SKILL -->
     <section id="nilai" style="background: rgba(22,33,62,0.4);">
       <div class="container">
         <div class="section-head">
+          <span class="arabic-sub">قِيَمِي وَأَخْلَاقِي</span>
           <h2 class="section-title">NILAI & SOFT SKILL</h2>
           <p class="section-sub">Bertumbuh dengan iman, bekerja dengan amanah, dan berkolaborasi dengan akhlak baik.</p>
         </div>
@@ -693,12 +751,13 @@
       </div>
     </section>
 
-    <p class="divider">◆ ◆ ◆</p>
+    <p class="divider">☾ ✦ ☾</p>
 
     <!-- DUKUNGAN TEKNIS -->
     <section id="dukungan" style="background: rgba(22,33,62,0.4);">
       <div class="container">
         <div class="section-head">
+          <span class="arabic-sub">دَعْمٌ تَقَنِيّ</span>
           <h2 class="section-title">IT SUPPORT</h2>
           <p class="section-sub">Pengalaman teknisi UNBK/TKA — siap bantu panitia saat ujian berlangsung.</p>
         </div>
@@ -725,12 +784,13 @@
       </div>
     </section>
 
-    <p class="divider">◆ ◆ ◆</p>
+    <p class="divider">☾ ✦ ☾</p>
 
     <!-- KONTAK -->
     <section id="kontak">
       <div class="container">
         <div class="section-head">
+          <span class="arabic-sub">تَوَاصَل</span>
           <h2 class="section-title">KONTAK</h2>
           <p class="section-sub">Hubungi saya untuk kolaborasi, volunteer IT, atau pertanyaan seputar proyek.</p>
         </div>
@@ -761,6 +821,7 @@
     <div class="container">
       <span class="pixel-font" style="color: var(--cyan);">© 2026 MUHAMMAD BRILYAN</span>
       <span>PRESS START TO CONTINUE ▸</span>
+      <span class="arabic" style="font-size: 20px;">جَزَاكَ ٱللَّهُ خَيْرًا</span>
       <span class="pixel-font">v1.0.0 • STAGE CLEAR</span>
     </div>
   </footer>
