@@ -8,7 +8,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d1a'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23ff2e63'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='bold' fill='%230d0d1a' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Amiri:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0d0d1a;
@@ -234,6 +234,39 @@
       text-align: center;
       text-shadow: 0 0 8px rgba(57,255,20,0.6);
     }
+    /* selotip washi di pojok foto — sentuhan scrapbook */
+    .portrait-wrap::before,
+    .portrait-wrap::after {
+      content: '';
+      position: absolute;
+      top: -12px;
+      width: 74px;
+      height: 24px;
+      z-index: 2;
+      border-left: 2px dashed rgba(0,0,0,0.18);
+      border-right: 2px dashed rgba(0,0,0,0.18);
+      pointer-events: none;
+    }
+    .portrait-wrap::before {
+      left: -16px;
+      transform: rotate(-32deg);
+      background: rgba(255,215,0,0.16);
+    }
+    .portrait-wrap::after {
+      right: -16px;
+      transform: rotate(32deg);
+      background: rgba(0,245,212,0.14);
+    }
+    /* tulisan tangan untuk catatan personal */
+    .hand {
+      font-family: 'Caveat', cursive;
+      font-size: 25px;
+      line-height: 1.25;
+      color: var(--muted);
+    }
+    .hand.gold { color: var(--gold); }
+    .hand.emerald { color: var(--emerald); }
+    .hand-note { text-align: center; margin-top: 20px; }
 
     /* sections */
     section { padding: 70px 0; position: relative; }
@@ -245,6 +278,11 @@
       text-shadow: 2px 2px 0 var(--red);
       margin: 0 0 14px;
       letter-spacing: 1px;
+      padding-bottom: 14px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='9' viewBox='0 0 140 9'%3E%3Cpath d='M3 5 Q 13 1.5, 23 5 T 43 5 T 63 5 T 83 5 T 103 5 T 123 5 T 143 5' fill='none' stroke='%23ffd700' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center bottom;
+      background-size: 140px 9px;
     }
     .section-sub {
       color: var(--muted);
@@ -267,6 +305,7 @@
     .card {
       background: var(--panel);
       border: 3px solid var(--line);
+      border-radius: 4px 14px 5px 16px / 14px 5px 16px 4px;
       padding: 26px;
       position: relative;
       transition: border-color .2s, transform .2s, box-shadow .2s;
@@ -283,6 +322,10 @@
       margin: 0 0 14px;
       line-height: 1.6;
     }
+    .grid .card:nth-child(4n+1) h3 { color: var(--cyan); }
+    .grid .card:nth-child(4n+2) h3 { color: var(--emerald); }
+    .grid .card:nth-child(4n+3) h3 { color: var(--gold); }
+    .grid .card:nth-child(4n+4) h3 { color: var(--purple); }
     .card p { color: var(--muted); margin: 0; font-size: 19px; }
     .card .icon {
       font-size: 28px;
@@ -298,6 +341,7 @@
       gap: 16px;
       background: var(--panel);
       border: 3px solid var(--line);
+      border-radius: 6px 4px 14px 5px / 5px 14px 4px 16px;
       padding: 20px 24px;
       transition: border-color .2s, transform .2s, box-shadow .2s;
       position: relative;
@@ -371,6 +415,7 @@
     .exp-role {
       background: var(--panel);
       border: 3px solid var(--purple);
+      border-radius: 12px 5px 14px 4px / 5px 14px 4px 12px;
       padding: 20px;
       text-align: center;
     }
@@ -392,6 +437,7 @@
       background: var(--panel);
       border: 3px solid var(--line);
       border-left: 6px solid var(--green);
+      border-radius: 4px 12px 5px 14px / 12px 5px 14px 4px;
       padding: 20px 24px;
       transition: border-color .2s;
     }
@@ -410,6 +456,7 @@
     .contact-item {
       background: var(--panel);
       border: 3px solid var(--line);
+      border-radius: 14px 5px 12px 4px / 5px 14px 4px 12px;
       padding: 22px;
       text-align: center;
       transition: all .2s;
@@ -763,6 +810,7 @@
             <p>Mengajar Informatika, membimbing ekskul Koding & Content Creator, serta mengelola konten media sosial sekolah.</p>
           </div>
         </div>
+        <p class="hand hand-note gold">catatan kecil: di luar layar, saya juga guru, pembina ekskul, dan pembaca Al-Qur'an tartil.</p>
       </div>
     </section>
 
@@ -774,7 +822,7 @@
         <div class="section-head">
           <span class="arabic-sub">مَشَارِيعِي</span>
           <h2 class="section-title">PROYEK SAYA</h2>
-          <p class="section-sub">Karya-karya yang bisa dicek langsung. Klik untuk melihat hasilnya.</p>
+          <p class="section-sub">Beberapa karya yang pernah saya kerjakan — silakan dibuka dan dinilai sendiri.</p>
         </div>
         <div class="project-links">
           <a class="project-link" href="https://smpm5tangerang.sch.id/" target="_blank" rel="noopener" style="--link-color: var(--green);">
@@ -826,6 +874,7 @@
             <span class="pl-arrow">LIHAT →</span>
           </a>
         </div>
+        <p class="hand hand-note emerald">psst — semua link di atas adalah karya nyata yang bisa dicek langsung, bukan sekadar pajangan.</p>
       </div>
     </section>
 
@@ -837,7 +886,7 @@
         <div class="section-head">
           <span class="arabic-sub">مَهَارَاتِي</span>
           <h2 class="section-title">SKILL TREE</h2>
-          <p class="section-sub">Teknologi yang saya pakai untuk membangun dan merawat aplikasi web.</p>
+          <p class="section-sub">Peralatan yang benar-benar saya pakai sehari-hari — bukan daftar pamer, tapi yang terpakai untuk membangun dan merawat aplikasi web.</p>
         </div>
         <div class="grid grid-2">
           <div class="card">
@@ -917,7 +966,7 @@
         <div class="section-head">
           <span class="arabic-sub">دَعْمٌ تَقَنِيّ</span>
           <h2 class="section-title">IT SUPPORT</h2>
-          <p class="section-sub">Pengalaman teknisi UNBK/TKA — siap bantu panitia saat ujian berlangsung.</p>
+          <p class="section-sub">Setiap tahun sejak 2019 saya bertugas sebagai teknisi UNBK/TKA — siap membantu panitia saat ujian berlangsung.</p>
         </div>
         <div class="experience">
           <div class="exp-role">
@@ -950,7 +999,7 @@
         <div class="section-head">
           <span class="arabic-sub">تَوَاصَل</span>
           <h2 class="section-title">KONTAK</h2>
-          <p class="section-sub">Hubungi saya untuk kolaborasi, volunteer IT, atau pertanyaan seputar proyek.</p>
+          <p class="section-sub">Ada yang ingin ditanyakan atau diajak kerja sama? Kirim pesan saja — insyaAllah saya membalas dengan cepat.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-item">
@@ -980,6 +1029,7 @@
       <span class="pixel-font" style="color: var(--cyan);">© 2026 MUHAMMAD BRILYAN</span>
       <span class="arabic" style="font-size: 20px;">جَزَاكَ ٱللَّهُ خَيْرًا</span>
       <span class="pixel-font">v1.0.0 • STAGE CLEAR</span>
+      <span class="hand" style="display:block; font-size:30px; color:var(--gold); margin-top:6px;">— disusun dengan ikhtiar &amp; cinta</span>
     </div>
   </footer>
 
