@@ -99,7 +99,7 @@
 
     /* hero */
     .hero {
-      padding: 80px 0 60px;
+      padding: 80px 0 90px;
       position: relative;
       text-align: center;
     }
@@ -143,6 +143,12 @@
       line-height: 1.4;
     }
     h1 .accent { color: var(--cyan); text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 rgba(0,0,0,0.4); }
+    .hero-salam {
+      color: var(--emerald);
+      font-size: 22px;
+      margin: 0 0 10px;
+      text-shadow: 0 0 10px rgba(0,200,150,0.4);
+    }
     .hero-sub {
       font-size: 24px;
       color: var(--muted);
@@ -594,11 +600,13 @@
     <section class="hero" id="beranda">
       <div class="container">
         <div class="hero-badge blink">☪ ● PLAYER 1 READY</div>
-        <p class="arabic arabic-sm" style="margin: 0 0 18px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="arabic arabic-sm" style="margin: 0 0 14px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+        <p class="hero-salam">Assalamu'alaikum warahmatullahi wabarakatuh.</p>
         <h1>MUHAMMAD<br><span class="accent">BRILYAN</span></h1>
-        <p class="hero-sub">Assalamu'alaikum warahmatullahi wabarakatuh.<br>Saya Muhammad Brilyan — Web Developer &amp; IT Support.<br>Berikhtiar menghadirkan sistem informasi sekolah yang bermanfaat, menjaga kelancaran teknis ujian, serta siap berkolaborasi sebagai IT Volunteer dengan penuh amanah.</p>
+        <p class="hero-sub">Web Developer &amp; IT Support.<br>Berikhtiar menghadirkan sistem informasi sekolah yang bermanfaat, menjaga kelancaran teknis ujian,<br>serta siap berkolaborasi sebagai IT Volunteer dengan penuh amanah.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#proyek">MULAI ▸</a>
+          <a class="btn btn-secondary" href="cv-muhammad-brilyan.pdf" download>⬇ UNDUH CV</a>
           <a class="btn btn-secondary" href="https://github.com/muhammadbrilyan" target="_blank" rel="noopener">GITHUB</a>
         </div>
 
@@ -765,7 +773,7 @@
             <span class="pl-icon">🏫</span>
             <div class="pl-info">
               <div class="pl-title">WEBSITE SEKOLAH</div>
-              <div class="pl-desc">smpm5tangerang.sch.id — Website resmi SMP Muhammadiyah 5 Kota Tangerang</div>
+              <div class="pl-desc">Portal informasi digital resmi sekolah yang mempermudah orang tua, calon siswa, dan masyarakat mengakses profil lembaga, berita kegiatan, serta layanan informasi akademik secara cepat dan terstruktur.</div>
             </div>
             <span class="pl-arrow">LIHAT →</span>
           </a>
@@ -773,7 +781,7 @@
             <span class="pl-icon">📋</span>
             <div class="pl-info">
               <div class="pl-title">SPMB ONLINE</div>
-              <div class="pl-desc">smpm5tangerang.sch.id/spmb — Sistem Penerimaan Murid Baru (live)</div>
+              <div class="pl-desc">Aplikasi pendaftaran peserta didik baru berbasis web yang mengotomatiskan alur registrasi, pengunggahan berkas, dan pemantauan status seleksi secara digital — mengurangi pencatatan manual berulang.</div>
             </div>
             <span class="pl-arrow">LIHAT →</span>
           </a>
@@ -789,7 +797,7 @@
             <span class="pl-icon">💻</span>
             <div class="pl-info">
               <div class="pl-title">CODE QUEST</div>
-              <div class="pl-desc">belajar-fullstack-henna.vercel.app — 180 hari full stack learning journey</div>
+              <div class="pl-desc">Media pembelajaran interaktif berbentuk tantangan koding bertingkat untuk melatih logika pemrograman dan problem-solving siswa secara mandiri — terarah, terukur, dan tidak membosankan.</div>
             </div>
             <span class="pl-arrow">LIHAT →</span>
           </a>
@@ -797,7 +805,7 @@
             <span class="pl-icon">☕</span>
             <div class="pl-info">
               <div class="pl-title">KEDAI KOPI DAKWAH</div>
-              <div class="pl-desc">Project web lainnya — silakan cek langsung</div>
+              <div class="pl-desc">Landing page dan katalog digital bertema hangat dan bernilai dakwah untuk memperkenalkan menu, konsep kedai, serta identitas brand — mempermudah pengunjung menjelajahi penawaran produk.</div>
             </div>
             <span class="pl-arrow">LIHAT →</span>
           </a>
@@ -823,21 +831,22 @@
           <h2 class="section-title">SKILL TREE</h2>
           <p class="section-sub">Teknologi yang saya pakai untuk membangun dan merawat aplikasi web.</p>
         </div>
-        <div class="skill-list">
-          <span class="skill">PHP</span>
-          <span class="skill">MYSQL</span>
-          <span class="skill">HTML</span>
-          <span class="skill">CSS</span>
-          <span class="skill">JAVASCRIPT</span>
-          <span class="skill">BOOTSTRAP</span>
-          <span class="skill">TAILWIND</span>
-          <span class="skill">GIT</span>
-          <span class="skill">GITHUB</span>
-          <span class="skill">XAMPP</span>
-          <span class="skill">SHARED HOSTING</span>
-          <span class="skill">CANVA</span>
-          <span class="skill">CAPCUT</span>
-          <span class="skill">IT SUPPORT</span>
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="icon">💻</span>
+            <h3>WEB &amp; BACKEND</h3>
+            <p>Pengembangan aplikasi web dinamis dan sistem informasi sekolah berbasis PHP &amp; MySQL, terstruktur, fungsional, dan mudah dikelola.</p>
+          </div>
+          <div class="card">
+            <span class="icon">🎨</span>
+            <h3>FRONTEND &amp; UI</h3>
+            <p>Penyusunan antarmuka responsif dan bersih menggunakan HTML5, CSS3, dan JavaScript yang nyaman diakses di berbagai layar.</p>
+          </div>
+          <div class="card">
+            <span class="icon">🛠️</span>
+            <h3>OPERASIONAL IT</h3>
+            <p>Pengelolaan akun/data, pemeliharaan perangkat, serta pendampingan teknis harian agar operasional berjalan tertib dan amanah.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -904,16 +913,16 @@
           </div>
           <div class="timeline">
             <div class="timeline-item">
-              <h3>PREP MODE</h3>
-              <p>Memastikan perangkat, browser, koneksi, dan aplikasi pendukung siap sebelum ujian dimulai.</p>
+              <h3>TROUBLESHOOTING</h3>
+              <p>Membantu mengidentifikasi dan menyelesaikan gangguan perangkat, jaringan, maupun sistem dengan langkah sistematis dan tenang.</p>
             </div>
             <div class="timeline-item">
-              <h3>ON-SITE FIX</h3>
-              <p>Bantu peserta saat kendala login, navigasi, atau masalah teknis ringan selama ujian.</p>
+              <h3>OPERASIONAL UJIAN</h3>
+              <p>Mendukung kelancaran persiapan teknis dan pelaksanaan kegiatan penting — seperti ujian atau sistem sekolah — agar berjalan lancar tanpa hambatan berarti.</p>
             </div>
             <div class="timeline-item">
-              <h3>SQUAD COORD</h3>
-              <p>Koordinasi dengan panitia untuk menjaga kelancaran sesi dan catat kendala yang perlu ditindaklanjuti.</p>
+              <h3>IT VOLUNTEER</h3>
+              <p>Siap berkontribusi secara amanah, komunikatif, dan solutif dalam tim maupun kegiatan kerelawanan IT yang membutuhkan dukungan teknis.</p>
             </div>
           </div>
         </div>
@@ -939,7 +948,7 @@
           <div class="contact-item">
             <span class="ci-icon">📱</span>
             <strong>WHATSAPP</strong>
-            <a href="tel:+6285175070570">0851-7507-0570</a>
+            <a href="https://wa.me/6285175070570?text=Assalamu%27alaikum%20Muhammad%20Brilyan%2C%20saya%20berasal%20dari%20portofolio%20Anda." target="_blank" rel="noopener">0851-7507-0570</a>
           </div>
           <div class="contact-item">
             <span class="ci-icon">🐙</span>
