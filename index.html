@@ -596,12 +596,7 @@
         <div class="hero-badge blink">☪ ● PLAYER 1 READY</div>
         <p class="arabic arabic-sm" style="margin: 0 0 18px;">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
         <h1>MUHAMMAD<br><span class="accent">BRILYAN</span></h1>
-        <p class="hero-sub">
-          <em style="color: var(--emerald);">Assalamu'alaikum warahmatullahi wabarakatuh,</em><br>
-          <strong>Web Developer PHP</strong> & IT Support.<br>
-          Membangun sistem web untuk sekolah,<br>
-          menangani teknis <strong>UNBK/TKA</strong>, siap jadi <strong>IT Volunteer</strong>.
-        </p>
+        <p class="hero-sub">Assalamu'alaikum warahmatullahi wabarakatuh.<br>Saya Muhammad Brilyan — Web Developer &amp; IT Support.<br>Berikhtiar menghadirkan sistem informasi sekolah yang bermanfaat, menjaga kelancaran teknis ujian, serta siap berkolaborasi sebagai IT Volunteer dengan penuh amanah.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#proyek">MULAI ▸</a>
           <a class="btn btn-secondary" href="https://github.com/muhammadbrilyan" target="_blank" rel="noopener">GITHUB</a>
@@ -733,7 +728,7 @@
         <div class="section-head">
           <span class="arabic-sub">نَبْذَة عَنِّي</span>
           <h2 class="section-title">TENTANG SAYA</h2>
-          <p class="section-sub">6+ tahun membangun dan mengelola sistem informasi sekolah. Dari website publik sampai panel admin, dari database sampai troubleshooting on-site.</p>
+          <p class="section-sub">Selama lebih dari 6 tahun, saya berikhtiar menghadirkan solusi sistem informasi sekolah — mulai dari website publik, panel admin, pengelolaan database, hingga troubleshooting teknis di lapangan. InsyaAllah siap memberikan kontribusi terbaik dengan mengutamakan amanah dan ketenangan dalam mencari solusi.</p>
         </div>
         <div class="grid grid-3">
           <div class="card">
@@ -982,21 +977,23 @@
       bg.appendChild(p);
     }
 
-    // typewriter effect on hero sub
+    // typewriter effect on hero sub (per baris)
     const heroSub = document.querySelector('.hero-sub');
     if (heroSub && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const html = heroSub.innerHTML;
-      heroSub.innerHTML = '';
-      const tmp = document.createElement('div');
-      tmp.innerHTML = html;
-      const text = tmp.textContent;
-      let i = 0;
-      const speed = 30;
+      const lines = heroSub.innerText.split('\n').map(s => s.trim()).filter(Boolean);
+      heroSub.textContent = '';
+      let li = 0, ci = 0;
+      const speed = 26;
       function type() {
-        if (i < text.length) {
-          heroSub.innerHTML += text.charAt(i) === '<' ? '' : text.charAt(i);
-          i++;
+        if (li >= lines.length) return;
+        if (ci < lines[li].length) {
+          heroSub.appendChild(document.createTextNode(lines[li].charAt(ci)));
+          ci++;
           setTimeout(type, speed);
+        } else {
+          heroSub.appendChild(document.createElement('br'));
+          li++; ci = 0;
+          setTimeout(type, 380);
         }
       }
       setTimeout(type, 600);
