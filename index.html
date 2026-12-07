@@ -4,42 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Muhammad Brilyan — Portofolio</title>
-  <meta name="description" content="Portofolio Muhammad Brilyan: pengembang web, proyek SPMB, perangkat ajar, editor twibbon, sistem overlay, dan pengalaman teknisi UNBK/TKA.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b91c1c'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='30' font-weight='700' fill='white' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Portofolio Muhammad Brilyan: web developer PHP, IT support UNBK/TKA, dan IT volunteer.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d0d1a'/%3E%3Crect x='8' y='8' width='48' height='48' fill='%23ff2e63'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='26' font-weight='bold' fill='%230d0d1a' text-anchor='middle'%3EMB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --line: #e2e8f0;
-      --primary: #b91c1c;
-      --primary-dark: #7f1d1d;
-      --accent: #f59e0b;
-      --radius: 18px;
-      --shadow: 0 12px 30px rgba(15, 23, 42, .08);
+      --bg: #0d0d1a;
+      --bg2: #141428;
+      --panel: #1a1a2e;
+      --panel2: #16213e;
+      --text: #e0e0e0;
+      --muted: #8b8ba7;
+      --line: #2d2d44;
+      --red: #ff2e63;
+      --cyan: #00f5d4;
+      --yellow: #ffd700;
+      --green: #39ff14;
+      --purple: #b967ff;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'VT323', monospace;
+      font-size: 20px;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    /* CRT scanlines overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0,0,0,0.15) 0px,
+        rgba(0,0,0,0.15) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      mix-blend-mode: multiply;
+    }
+    /* subtle vignette */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 998;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.5) 100%);
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    .pixel-font { font-family: 'Press Start 2P', monospace; }
+
+    /* topbar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(255,255,255,.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      z-index: 100;
+      background: rgba(13,13,26,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--line);
     }
     .nav {
       display: flex;
@@ -48,389 +80,595 @@
       gap: 16px;
       padding: 14px 0;
     }
-    .brand { font-weight: 800; letter-spacing: -.02em; }
-    .brand span { color: var(--primary); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .92rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--primary); }
+    .brand {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: var(--cyan);
+      text-shadow: 2px 2px 0 var(--red);
+    }
+    .brand span { color: var(--yellow); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-family: 'Press Start 2P', monospace; font-size: 9px; }
+    .nav-links a {
+      color: var(--muted);
+      padding: 6px 4px;
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--yellow); text-shadow: 0 0 8px var(--yellow); }
+
+    /* hero */
     .hero {
-      padding: 72px 0 56px;
+      padding: 80px 0 60px;
+      position: relative;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
       background:
-        radial-gradient(circle at top right, rgba(185,28,28,.12), transparent 34%),
-        linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+        radial-gradient(circle at 20% 30%, rgba(255,46,99,0.08), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(0,245,212,0.08), transparent 40%);
+      pointer-events: none;
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      gap: 40px;
-      align-items: center;
+    .blink {
+      display: inline-block;
+      animation: blink 1s steps(2) infinite;
     }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: #fee2e2;
-      color: var(--primary-dark);
-      font-size: .82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .08em;
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-badge {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--green);
+      border: 2px solid var(--green);
+      padding: 8px 12px;
+      margin-bottom: 28px;
+      background: rgba(57,255,20,0.06);
+      box-shadow: 0 0 12px rgba(57,255,20,0.25);
+      animation: pulse-glow 2s ease-in-out infinite;
     }
-    h1, h2, h3 { line-height: 1.15; margin: 0 0 14px; }
-    h1 { font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -.05em; }
-    h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -.04em; }
-    .lead { font-size: 1.08rem; color: var(--muted); max-width: 680px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(57,255,20,0.2); }
+      50% { box-shadow: 0 0 20px rgba(57,255,20,0.5); }
+    }
+    h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(1.6rem, 5vw, 3rem);
+      color: var(--text);
+      margin: 0 0 20px;
+      text-shadow: 3px 3px 0 var(--red), 6px 6px 0 rgba(0,0,0,0.4);
+      letter-spacing: 2px;
+      line-height: 1.4;
+    }
+    h1 .accent { color: var(--cyan); text-shadow: 3px 3px 0 var(--purple), 6px 6px 0 rgba(0,0,0,0.4); }
+    .hero-sub {
+      font-size: 24px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 34px;
+    }
+    .hero-sub strong { color: var(--cyan); }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 0 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      min-height: 48px;
+      padding: 0 22px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      border: 3px solid;
+      cursor: pointer;
+      transition: transform .12s, box-shadow .12s, background .12s;
+      position: relative;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(185,28,28,.22); }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #fff; border-color: var(--line); color: var(--text); }
-    .btn-secondary:hover { border-color: #cbd5e1; box-shadow: var(--shadow); }
-    .portrait-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+    .btn:hover { transform: translate(-2px, -2px); }
+    .btn:active { transform: translate(0, 0); }
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+    }
+    .btn-primary:hover { box-shadow: 6px 6px 0 rgba(0,0,0,0.5), 0 0 16px rgba(255,46,99,0.5); }
+    .btn-secondary {
+      background: var(--panel);
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+    }
+    .btn-secondary:hover { box-shadow: 6px 6px 0 rgba(0,0,0,0.5), 0 0 16px rgba(0,245,212,0.4); }
+
+    /* portrait */
+    .portrait-wrap {
+      margin: 50px auto 0;
+      width: min(260px, 70vw);
+      position: relative;
+    }
+    .portrait-frame {
+      border: 4px solid var(--yellow);
+      padding: 10px;
+      background: var(--panel);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.5), 0 0 30px rgba(255,215,0,0.15);
+      position: relative;
+    }
+    .portrait-frame::before {
+      content: 'PLAYER 1';
+      position: absolute;
+      top: -14px;
+      left: 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--yellow);
+      background: var(--bg);
+      padding: 4px 8px;
+      border: 2px solid var(--yellow);
     }
     .portrait {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      border-radius: 22px;
       display: block;
-      background: #fee2e2;
+      image-rendering: pixelated;
     }
-    .portrait-meta {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
+    .portrait-label {
+      margin-top: 14px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--green);
+      text-align: center;
+      text-shadow: 0 0 8px rgba(57,255,20,0.6);
+    }
+
+    /* sections */
+    section { padding: 70px 0; position: relative; }
+    .section-head { text-align: center; margin-bottom: 44px; }
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(14px, 3vw, 20px);
+      color: var(--yellow);
+      text-shadow: 2px 2px 0 var(--red);
+      margin: 0 0 14px;
+      letter-spacing: 1px;
+    }
+    .section-sub {
       color: var(--muted);
-      font-size: .9rem;
+      font-size: 22px;
+      max-width: 600px;
+      margin: 0 auto;
     }
-    section { padding: 72px 0; }
-    .section-head { max-width: 760px; margin-bottom: 34px; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .grid { display: grid; gap: 20px; }
-    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .divider {
+      text-align: center;
+      color: var(--line);
+      font-size: 28px;
+      letter-spacing: 10px;
+      margin: 0;
+    }
+
+    /* cards grid */
+    .grid { display: grid; gap: 22px; }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15,23,42,.05);
+      background: var(--panel);
+      border: 3px solid var(--line);
+      padding: 26px;
+      position: relative;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
     }
-    .project-card { display: flex; flex-direction: column; min-height: 100%; }
-    .project-top {
+    .card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 0 20px rgba(0,245,212,0.15);
+    }
+    .card h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+    .card p { color: var(--muted); margin: 0; font-size: 19px; }
+    .card .icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* project links */
+    .project-links { display: grid; gap: 16px; }
+    .project-link {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      align-items: center;
+      gap: 16px;
+      background: var(--panel);
+      border: 3px solid var(--line);
+      padding: 20px 24px;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
     }
-    .icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: #fff1f2;
-      color: var(--primary);
-      font-weight: 800;
+    .project-link::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--link-color, var(--cyan));
+    }
+    .project-link:hover {
+      border-color: var(--link-color, var(--cyan));
+      transform: translateX(6px);
+      box-shadow: 0 0 24px color-mix(in srgb, var(--link-color, var(--cyan)) 30%, transparent);
+    }
+    .project-link .pl-icon {
+      font-size: 32px;
       flex-shrink: 0;
     }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: #f1f5f9;
-      color: var(--muted);
-      font-size: .76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .05em;
+    .project-link .pl-info { flex: 1; min-width: 0; }
+    .project-link .pl-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.5;
     }
-    .project-card h3 { font-size: 1.18rem; }
-    .project-card p { color: var(--muted); margin: 0 0 18px; }
-    .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      font-size: .85rem;
-      font-weight: 700;
+    .project-link .pl-desc {
       color: var(--muted);
+      font-size: 18px;
     }
-    .pill-link:hover { color: var(--primary); border-color: #fecaca; background: #fff1f2; }
-    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .project-link .pl-arrow {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      color: var(--link-color, var(--cyan));
+      flex-shrink: 0;
+    }
+
+    /* skills */
+    .skill-list { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .skill {
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid var(--line);
-      font-weight: 700;
-      font-size: .92rem;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      padding: 12px 16px;
+      background: var(--panel);
+      border: 2px solid var(--line);
+      color: var(--muted);
+      transition: all .15s;
+      cursor: default;
     }
+    .skill:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      box-shadow: 0 0 12px rgba(255,215,0,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* experience */
     .experience {
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 28px;
+      grid-template-columns: 200px 1fr;
+      gap: 30px;
       align-items: start;
+      max-width: 900px;
+      margin: 0 auto;
     }
-    .experience aside {
-      position: sticky;
-      top: 96px;
+    .exp-role {
+      background: var(--panel);
+      border: 3px solid var(--purple);
       padding: 20px;
-      border-radius: var(--radius);
-      background: #fff;
-      border: 1px solid var(--line);
+      text-align: center;
     }
-    .experience aside strong { display: block; margin-bottom: 6px; }
-    .experience aside span { color: var(--muted); font-size: .9rem; }
-    .timeline { display: grid; gap: 16px; }
+    .exp-role .role-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: var(--purple);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .exp-role .role-value {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .timeline { display: grid; gap: 14px; }
     .timeline-item {
-      padding: 22px;
-      border-radius: var(--radius);
-      background: #fff;
-      border: 1px solid var(--line);
+      background: var(--panel);
+      border: 3px solid var(--line);
+      border-left: 6px solid var(--green);
+      padding: 20px 24px;
+      transition: border-color .2s;
     }
-    .timeline-item h3 { margin-bottom: 6px; }
-    .timeline-item p { margin: 0; color: var(--muted); }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .timeline-item:hover { border-color: var(--green); }
+    .timeline-item h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: var(--green);
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .timeline-item p { color: var(--muted); margin: 0; font-size: 19px; }
+
+    /* contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 900px; margin: 0 auto; }
     .contact-item {
-      padding: 20px;
-      border-radius: var(--radius);
-      background: #fff;
-      border: 1px solid var(--line);
+      background: var(--panel);
+      border: 3px solid var(--line);
+      padding: 22px;
+      text-align: center;
+      transition: all .2s;
     }
-    .contact-item strong { display: block; margin-bottom: 6px; }
-    .contact-item a, .contact-item span { color: var(--muted); }
+    .contact-item:hover {
+      border-color: var(--red);
+      transform: translateY(-3px);
+      box-shadow: 0 0 18px rgba(255,46,99,0.2);
+    }
+    .contact-item .ci-icon { font-size: 30px; display: block; margin-bottom: 10px; }
+    .contact-item strong {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      color: var(--yellow);
+      display: block;
+      margin-bottom: 10px;
+    }
+    .contact-item a, .contact-item span { color: var(--muted); font-size: 19px; }
+    .contact-item a:hover { color: var(--cyan); }
+
     footer {
-      padding: 34px 0;
-      border-top: 1px solid var(--line);
+      padding: 40px 0;
+      border-top: 3px solid var(--line);
+      text-align: center;
       color: var(--muted);
-      font-size: .9rem;
+      font-size: 18px;
     }
-    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer .pixel-font { font-size: 10px; color: var(--line); display: block; margin-top: 8px; }
+
+    /* floating pixels */
+    .pixel-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .pixel {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      animation: float-up linear infinite;
+      opacity: 0.5;
+    }
+    @keyframes float-up {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.5; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
     @media (max-width: 860px) {
-      .hero-grid, .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
-      .experience { grid-template-columns: 1fr; }
-      .experience aside { position: static; }
+      .grid-3, .experience, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      section { padding: 56px 0; }
+      section { padding: 50px 0; }
+      .project-link { flex-direction: column; text-align: center; gap: 10px; }
+      .project-link .pl-arrow { display: none; }
+      .project-link:hover { transform: translateY(-3px); }
     }
   </style>
 </head>
 <body>
+  <!-- floating pixel background -->
+  <div class="pixel-bg" id="pixelBg"></div>
+
   <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#beranda">Muhammad<span>Brilyan</span></a>
+      <a class="brand" href="#beranda">MB<span>.EXE</span></a>
       <nav class="nav-links">
-        <a href="#tentang">Tentang</a>
-        <a href="#proyek">Proyek</a>
-        <a href="#keahlian">Keahlian</a>
-        <a href="#dukungan-teknis">Dukungan Teknis</a>
-        <a href="#kontak">Kontak</a>
+        <a href="#tentang">TENTANG</a>
+        <a href="#proyek">PROYEK</a>
+        <a href="#keahlian">SKILL</a>
+        <a href="#dukungan">IT SUP.</a>
+        <a href="#kontak">KONTAK</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main style="position:relative; z-index:1;">
+    <!-- HERO -->
     <section class="hero" id="beranda">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Portofolio IT Volunteer</span>
-          <h1>Muhammad Brilyan</h1>
-          <p class="lead">Pengembang web yang fokus membangun aplikasi praktis untuk kebutuhan sekolah, administrasi, dan dukungan teknis ujian. Saya terbiasa mengubah proses manual menjadi sistem yang lebih rapi, cepat, dan mudah dipakai operator.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="#proyek">Lihat Proyek</a>
-            <a class="btn btn-secondary" href="https://github.com/muhammadbrilyan" target="_blank" rel="noopener">GitHub</a>
-          </div>
+      <div class="container">
+        <div class="hero-badge blink">● PLAYER 1 READY</div>
+        <h1>MUHAMMAD<br><span class="accent">BRILYAN</span></h1>
+        <p class="hero-sub">
+          <strong>Web Developer PHP</strong> & IT Support.<br>
+          Membangun sistem web untuk sekolah,<br>
+          menangani teknis <strong>UNBK/TKA</strong>, siap jadi <strong>IT Volunteer</strong>.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#proyek">MULAI ▸</a>
+          <a class="btn btn-secondary" href="https://github.com/muhammadbrilyan" target="_blank" rel="noopener">GITHUB</a>
         </div>
-        <div class="portrait-card">
-          <img class="portrait" src="images/swafoto-red.jpg" alt="Foto Muhammad Brilyan">
-          <div class="portrait-meta">
-            <span>Web developer</span>
-            <span>IT support UNBK/TKA</span>
+
+        <div class="portrait-wrap">
+          <div class="portrait-frame">
+            <img class="portrait" src="images/swafoto-red.jpg" alt="Foto Muhammad Brilyan">
           </div>
+          <div class="portrait-label blink">LEVEL 6 • SEMESTER 6</div>
         </div>
       </div>
     </section>
 
+    <p class="divider">◆ ◆ ◆</p>
+
+    <!-- TENTANG -->
     <section id="tentang">
       <div class="container">
         <div class="section-head">
-          <h2>Tentang Saya</h2>
-          <p>Saya membangun solusi web dengan pendekatan langsung: memahami alur kerja pengguna, merancang antarmuka yang sederhana, lalu mengimplementasikan fitur sampai bisa dipakai sehari-hari.</p>
+          <h2 class="section-title">TENTANG SAYA</h2>
+          <p class="section-sub">6+ tahun membangun dan mengelola sistem informasi sekolah. Dari website publik sampai panel admin, dari database sampai troubleshooting on-site.</p>
         </div>
         <div class="grid grid-3">
           <div class="card">
-            <h3>Aplikasi berbasis data</h3>
-            <p>Mengelola formulir, dashboard, role pengguna, dokumen, pembayaran, dan notifikasi dalam satu alur kerja yang konsisten.</p>
+            <span class="icon">⚔️</span>
+            <h3>WEB DEVELOPER</h3>
+            <p>Membangun website sekolah dan sistem SPMB berbasis PHP + MySQL. Handle frontend, backend, database, sampai deployment.</p>
           </div>
           <div class="card">
-            <h3>CMS dan branding</h3>
-            <p>Membantu sekolah mengubah logo, warna, nominal, jadwal, dan konten publik tanpa perlu mengubah kode.</p>
+            <span class="icon">🛡️</span>
+            <h3>IT SUPPORT</h3>
+            <p>Teknisi UNBK/TKA tiap tahun sejak 2019. Troubleshooting perangkat, jaringan, dan aplikasi saat ujian berlangsung.</p>
           </div>
           <div class="card">
-            <h3>Dukungan operasional</h3>
-            <p>Berpengalaman membantu teknis ujian berbasis komputer dengan fokus kesiapan perangkat, jaringan, dan alur pelaksanaan.</p>
+            <span class="icon">📚</span>
+            <h3>GURU INFORMATIKA</h3>
+            <p>Mengajar Informatika, membimbing ekskul Koding & Content Creator, serta mengelola konten media sosial sekolah.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="proyek" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <p class="divider">◆ ◆ ◆</p>
+
+    <!-- PROYEK -->
+    <section id="proyek" style="background: rgba(22,33,62,0.4);">
       <div class="container">
         <div class="section-head">
-          <h2>Proyek Pilihan</h2>
-          <p>Empat proyek yang menunjukkan kemampuan membangun web app, CMS, media tool, dan overlay kustom.</p>
+          <h2 class="section-title">PROYEK SAYA</h2>
+          <p class="section-sub">Karya-karya yang bisa dicek langsung. Klik untuk melihat hasilnya.</p>
         </div>
-        <div class="grid grid-2">
-          <article class="card project-card">
-            <div class="project-top">
-              <div class="icon">SP</div>
-              <span class="tag">Web App</span>
+        <div class="project-links">
+          <a class="project-link" href="https://smpm5tangerang.sch.id/" target="_blank" rel="noopener" style="--link-color: var(--green);">
+            <span class="pl-icon">🏫</span>
+            <div class="pl-info">
+              <div class="pl-title">WEBSITE SEKOLAH</div>
+              <div class="pl-desc">smpm5tangerang.sch.id — Website resmi SMP Muhammadiyah 5 Kota Tangerang</div>
             </div>
-            <h3>Website & SPMB SMP Muhammadiyah 5</h3>
-            <p>Sistem Penerimaan Peserta Didik Baru dan CMS akademik berbasis PHP native, PDO/MySQL/MariaDB, dan Tailwind CSS. Mencakup landing page dinamis, portal pendaftar, verifikasi berkas, pembayaran opsional, notifikasi WhatsApp, pengumuman, penempatan kelas, dan dashboard operator.</p>
-            <div class="project-links">
-              <a class="pill-link" href="https://smpm5tangerang.sch.id/" target="_blank" rel="noopener">Website Sekolah</a>
-              <a class="pill-link" href="https://github.com/muhammadbrilyan/spmb-smp-muhammadiyah-5" target="_blank" rel="noopener">Repository</a>
+            <span class="pl-arrow">LIHAT →</span>
+          </a>
+          <a class="project-link" href="https://github.com/muhammadbrilyan/spmb-smp-muhammadiyah-5" target="_blank" rel="noopener" style="--link-color: var(--cyan);">
+            <span class="pl-icon">📦</span>
+            <div class="pl-info">
+              <div class="pl-title">SPMB + SPMB REPO</div>
+              <div class="pl-desc">Sistem Penerimaan Murid Baru — PHP, MySQL, Tailwind, WhatsApp Gateway</div>
             </div>
-          </article>
-
-          <article class="card project-card">
-            <div class="project-top">
-              <div class="icon">PA</div>
-              <span class="tag">Perangkat Ajar</span>
+            <span class="pl-arrow">LIHAT →</span>
+          </a>
+          <a class="project-link" href="https://belajar-fullstack-henna.vercel.app/" target="_blank" rel="noopener" style="--link-color: var(--yellow);">
+            <span class="pl-icon">💻</span>
+            <div class="pl-info">
+              <div class="pl-title">CODE QUEST</div>
+              <div class="pl-desc">belajar-fullstack-henna.vercel.app — 180 hari full stack learning journey</div>
             </div>
-            <h3>Perangkat Ajar</h3>
-            <p>Aplikasi perangkat pembelajaran untuk guru berbasis PHP dan MySQL, di-deploy di shared hosting dan dirilis dalam beberapa versi.</p>
-            <div class="project-links">
-              <a class="pill-link" href="#kontak">Detail menyusul</a>
+            <span class="pl-arrow">LIHAT →</span>
+          </a>
+          <a class="project-link" href="https://kedai-kopo-dakwah-ec42gjq16-muhammadbrilyans-projects.vercel.app/" target="_blank" rel="noopener" style="--link-color: var(--purple);">
+            <span class="pl-icon">☕</span>
+            <div class="pl-info">
+              <div class="pl-title">KEDAI KOPI DAKWAH</div>
+              <div class="pl-desc">Project web lainnya — silakan cek langsung</div>
             </div>
-          </article>
-
-          <article class="card project-card">
-            <div class="project-top">
-              <div class="icon">TW</div>
-              <span class="tag">Editor</span>
+            <span class="pl-arrow">LIHAT →</span>
+          </a>
+          <a class="project-link" href="https://github.com/muhammadbrilyan" target="_blank" rel="noopener" style="--link-color: var(--red);">
+            <span class="pl-icon">🐙</span>
+            <div class="pl-info">
+              <div class="pl-title">GITHUB PROFIL</div>
+              <div class="pl-desc">github.com/muhammadbrilyan — Semua repository publik</div>
             </div>
-            <h3>Editor Twibbon</h3>
-            <p>Editor twibbon berbasis canvas dengan fitur rotasi, filter warna, dan zoom untuk kebutuhan publikasi kegiatan sekolah.</p>
-            <div class="project-links">
-              <a class="pill-link" href="https://github.com/muhammadbrilyan/spmb-smp-muhammadiyah-5" target="_blank" rel="noopener">Bagian dari repo SPMB</a>
-            </div>
-          </article>
-
-          <article class="card project-card">
-            <div class="project-top">
-              <div class="icon">OV</div>
-              <span class="tag">Overlay</span>
-            </div>
-            <h3>Sistem Overlay Kustom</h3>
-            <p>Overlay visual kustom sebagai pengganti modal Bootstrap untuk menghilangkan freeze dan konflik antarskrip pada website sekolah.</p>
-            <div class="project-links">
-              <a class="pill-link" href="https://github.com/muhammadbrilyan/spmb-smp-muhammadiyah-5" target="_blank" rel="noopener">Bagian dari repo SPMB</a>
-            </div>
-          </article>
+            <span class="pl-arrow">LIHAT →</span>
+          </a>
         </div>
       </div>
     </section>
 
+    <p class="divider">◆ ◆ ◆</p>
+
+    <!-- SKILL -->
     <section id="keahlian">
       <div class="container">
         <div class="section-head">
-          <h2>Keahlian Teknis</h2>
-          <p>Teknologi yang biasa saya gunakan untuk membangun dan merawat aplikasi web.</p>
+          <h2 class="section-title">SKILL TREE</h2>
+          <p class="section-sub">Teknologi yang saya pakai untuk membangun dan merawat aplikasi web.</p>
         </div>
         <div class="skill-list">
           <span class="skill">PHP</span>
-          <span class="skill">MySQL / MariaDB</span>
+          <span class="skill">MYSQL</span>
           <span class="skill">HTML</span>
           <span class="skill">CSS</span>
-          <span class="skill">JavaScript</span>
-          <span class="skill">Bootstrap</span>
-          <span class="skill">Tailwind CSS</span>
-          <span class="skill">Git & GitHub</span>
+          <span class="skill">JAVASCRIPT</span>
+          <span class="skill">BOOTSTRAP</span>
+          <span class="skill">TAILWIND</span>
+          <span class="skill">GIT</span>
+          <span class="skill">GITHUB</span>
           <span class="skill">XAMPP</span>
-          <span class="skill">Shared Hosting</span>
-          <span class="skill">Canva</span>
-          <span class="skill">CapCut</span>
+          <span class="skill">SHARED HOSTING</span>
+          <span class="skill">CANVA</span>
+          <span class="skill">CAPCUT</span>
+          <span class="skill">IT SUPPORT</span>
         </div>
       </div>
     </section>
 
-    <section id="dukungan-teknis" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <p class="divider">◆ ◆ ◆</p>
+
+    <!-- DUKUNGAN TEKNIS -->
+    <section id="dukungan" style="background: rgba(22,33,62,0.4);">
       <div class="container">
         <div class="section-head">
-          <h2>Pengalaman Dukungan Teknis</h2>
-          <p>Pengalaman operasional yang relevan untuk posisi IT volunteer, terutama pada pelaksanaan ujian berbasis komputer.</p>
+          <h2 class="section-title">IT SUPPORT</h2>
+          <p class="section-sub">Pengalaman teknisi UNBK/TKA — siap bantu panitia saat ujian berlangsung.</p>
         </div>
         <div class="experience">
-          <aside>
-            <strong>Peran</strong>
-            <span>Teknisi UNBK / TKA</span>
-          </aside>
+          <div class="exp-role">
+            <span class="role-label">ROLE</span>
+            <span class="role-value">TEKNISI<br>UNBK / TKA</span>
+          </div>
           <div class="timeline">
             <div class="timeline-item">
-              <h3>Persiapan perangkat dan ujian</h3>
-              <p>Memastikan perangkat, browser, koneksi, dan aplikasi pendukung siap digunakan sebelum pelaksanaan ujian.</p>
+              <h3>PREP MODE</h3>
+              <p>Memastikan perangkat, browser, koneksi, dan aplikasi pendukung siap sebelum ujian dimulai.</p>
             </div>
             <div class="timeline-item">
-              <h3>Bantuan teknis peserta</h3>
-              <p>Membantu peserta saat kendala login, navigasi, atau kendala teknis ringan selama ujian berlangsung.</p>
+              <h3>ON-SITE FIX</h3>
+              <p>Bantu peserta saat kendala login, navigasi, atau masalah teknis ringan selama ujian.</p>
             </div>
             <div class="timeline-item">
-              <h3>Koordinasi operasional</h3>
-              <p>Bekerja sama dengan panitia untuk menjaga kelancaran sesi ujian dan mencatat kendala yang perlu ditindaklanjuti.</p>
+              <h3>SQUAD COORD</h3>
+              <p>Koordinasi dengan panitia untuk menjaga kelancaran sesi dan catat kendala yang perlu ditindaklanjuti.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <p class="divider">◆ ◆ ◆</p>
+
+    <!-- KONTAK -->
     <section id="kontak">
       <div class="container">
         <div class="section-head">
-          <h2>Kontak</h2>
-          <p>Silakan hubungi saya untuk kolaborasi, volunteer IT, atau pertanyaan seputar proyek web.</p>
+          <h2 class="section-title">KONTAK</h2>
+          <p class="section-sub">Hubungi saya untuk kolaborasi, volunteer IT, atau pertanyaan seputar proyek.</p>
         </div>
         <div class="contact-grid">
           <div class="contact-item">
-            <strong>Email</strong>
+            <span class="ci-icon">✉️</span>
+            <strong>EMAIL</strong>
             <a href="mailto:muhammadbrilyan07@gmail.com">muhammadbrilyan07@gmail.com</a>
           </div>
           <div class="contact-item">
-            <strong>Telepon / WhatsApp</strong>
+            <span class="ci-icon">📱</span>
+            <strong>WHATSAPP</strong>
             <a href="tel:+6285175070570">0851-7507-0570</a>
           </div>
           <div class="contact-item">
-            <strong>Website Sekolah</strong>
+            <span class="ci-icon">🌐</span>
+            <strong>WEBSITE</strong>
             <a href="https://smpm5tangerang.sch.id/" target="_blank" rel="noopener">smpm5tangerang.sch.id</a>
           </div>
           <div class="contact-item">
-            <strong>GitHub</strong>
+            <span class="ci-icon">🐙</span>
+            <strong>GITHUB</strong>
             <a href="https://github.com/muhammadbrilyan" target="_blank" rel="noopener">github.com/muhammadbrilyan</a>
           </div>
         </div>
@@ -440,9 +678,46 @@
 
   <footer>
     <div class="container">
-      <span>© 2026 Muhammad Brilyan</span>
-      <span>Dibangun sebagai portofolio statis untuk melamar IT volunteer.</span>
+      <span class="pixel-font" style="color: var(--cyan);">© 2026 MUHAMMAD BRILYAN</span>
+      <span>PRESS START TO CONTINUE ▸</span>
+      <span class="pixel-font">v1.0.0 • STAGE CLEAR</span>
     </div>
   </footer>
+
+  <script>
+    // floating pixel background
+    const bg = document.getElementById('pixelBg');
+    const colors = ['#ff2e63', '#00f5d4', '#ffd700', '#39ff14', '#b967ff'];
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'pixel';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.width = p.style.height = (3 + Math.random() * 5) + 'px';
+      bg.appendChild(p);
+    }
+
+    // typewriter effect on hero sub
+    const heroSub = document.querySelector('.hero-sub');
+    if (heroSub && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const html = heroSub.innerHTML;
+      heroSub.innerHTML = '';
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      const text = tmp.textContent;
+      let i = 0;
+      const speed = 30;
+      function type() {
+        if (i < text.length) {
+          heroSub.innerHTML += text.charAt(i) === '<' ? '' : text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      setTimeout(type, 600);
+    }
+  </script>
 </body>
 </html>
